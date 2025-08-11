@@ -1,10 +1,12 @@
 package appController;
 
+import com.Rq
 import com.wiseSaying.controller.WiseSayingController
 import java.util.Scanner
 
 public class AppController {
     val wiseSayingController = WiseSayingController()
+    val rq = Rq()
 
     fun run() {
         Scanner(System.`in`).use { scanner ->
@@ -18,6 +20,7 @@ public class AppController {
                     }
                     "등록" -> wiseSayingController.register(scanner);
                     "목록" -> wiseSayingController.getList();
+                    "삭제" -> wiseSayingController.delete(rq.id)
                 }
             }
         }
