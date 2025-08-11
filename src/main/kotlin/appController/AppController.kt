@@ -17,6 +17,7 @@ public class AppController {
                         break
                     }
                     "등록" -> wiseSayingController.register(scanner);
+                    "목록" -> wiseSayingController.getList();
                 }
             }
         }

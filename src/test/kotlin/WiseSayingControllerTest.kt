@@ -1,4 +1,6 @@
 import com.wiseSaying.controller.WiseSayingController
+import com.wiseSaying.entity.WiseSaying
+import com.wiseSaying.service.WiseSayingService
 import org.junit.jupiter.api.DisplayName
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -8,6 +10,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class WiseSayingControllerTest {
+
+
+
     @Test
     @DisplayName("등록: 정상 등록")
     fun `register 함수는 명언과 작가를 입력받아 등록 메시지를 출력해야 한다`() {

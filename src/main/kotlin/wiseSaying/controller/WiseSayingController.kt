@@ -15,4 +15,13 @@ class WiseSayingController {
         val count = wiseSayingService.register(content, author)
         println("${count}번 명언이 등록되었습니다.")
     }
+
+    fun getList() {
+        val list = wiseSayingService.getList();
+        val reversedList = list.reversed();
+
+        for (item in reversedList) {
+            println("${item.count} / ${item.author} / ${item.content}")
+        }
+    }
 }
