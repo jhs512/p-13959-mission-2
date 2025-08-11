@@ -1,6 +1,6 @@
 package appController;
 
-import com.wiseSayingController.WiseSayingController
+import com.wiseSaying.controller.WiseSayingController
 import java.util.Scanner
 
 public class AppController {
