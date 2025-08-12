@@ -1,6 +1,4 @@
-import com.wiseSaying.controller.WiseSayingController
-import com.wiseSaying.entity.WiseSaying
-import com.wiseSaying.service.WiseSayingService
+import com.domain.wiseSaying.controller.WiseSayingController
 import org.junit.jupiter.api.DisplayName
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream

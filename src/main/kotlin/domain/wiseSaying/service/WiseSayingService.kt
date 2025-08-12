@@ -1,10 +1,10 @@
-package com.wiseSaying.service
+package com.domain.wiseSaying.service
 
-import com.Rq
-import com.wiseSaying.entity.WiseSaying
-import com.wiseSaying.repository.WiseSayingRepository
+import com.domain.Rq
+import com.domain.wiseSaying.entity.WiseSaying
+import com.domain.wiseSaying.repository.WiseSayingRepository
 
-class WiseSayingService {
+object WiseSayingService {
     val wiseSayingRepository = WiseSayingRepository()
 
     var count : Int = 0

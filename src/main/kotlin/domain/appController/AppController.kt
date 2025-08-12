@@ -1,7 +1,7 @@
 package appController;
 
-import com.Rq
-import com.wiseSaying.controller.WiseSayingController
+import com.domain.Rq
+import com.domain.wiseSaying.controller.WiseSayingController
 import java.util.Scanner
 
 class AppController {

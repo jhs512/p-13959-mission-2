@@ -1,6 +1,6 @@
-package com.wiseSaying.repository
+package com.domain.wiseSaying.repository
 
-import com.wiseSaying.entity.WiseSaying
+import com.domain.wiseSaying.entity.WiseSaying
 
 class WiseSayingRepository {
     var list: MutableList<WiseSaying> = mutableListOf();

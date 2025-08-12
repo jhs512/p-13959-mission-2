@@ -1,4 +1,4 @@
-package com
+package com.domain
 
 class Rq(command:String) {
     val id : Int?
