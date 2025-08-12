@@ -28,4 +28,12 @@ class WiseSayingRepository {
     fun deleteById(id: Int) {
         list.removeIf { it.id == id }
     }
+
+    fun findAllByKeyword(keywordType: String, keyword: String) : List<WiseSaying> {
+        return when (keywordType) {
+            "content" -> list.filter { it.content.contains(keyword, ignoreCase = true)}
+            "author" -> list.filter {it.author.contains(keyword, ignoreCase = true)}
+            else -> emptyList();
+        }
+    }
 }

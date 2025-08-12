@@ -18,8 +18,15 @@ class WiseSayingService {
         return count
     }
 
-    fun getList() : List<WiseSaying> {
-        val list = wiseSayingRepository.findAll();
+    fun getList(rq: Rq) : List<WiseSaying> {
+        var list = wiseSayingRepository.findAll();
+
+        if(rq.map != null) {
+            val keywordType = rq.map["keywordType"].toString()
+            val keyword = rq.map["keyword"].toString()
+
+            list = wiseSayingRepository.findAllByKeyword(keywordType, keyword)
+        }
 
         return list;
     }
