@@ -3,6 +3,7 @@ package com.domain.wiseSaying.service
 import com.domain.Rq
 import com.domain.wiseSaying.entity.WiseSaying
 import com.domain.wiseSaying.repository.WiseSayingRepository
+import com.domain.wiseSaying.service.WiseSayingService.wiseSayingRepository
 
 object WiseSayingService {
     val wiseSayingRepository = WiseSayingRepository()
@@ -18,17 +19,25 @@ object WiseSayingService {
         return count
     }
 
-    fun getList(rq: Rq) : List<WiseSaying> {
-        var list = wiseSayingRepository.findAll();
-
-        if(rq.map != null) {
-            val keywordType = rq.map["keywordType"].toString()
-            val keyword = rq.map["keyword"].toString()
-
-            list = wiseSayingRepository.findAllByKeyword(keywordType, keyword)
+    fun getList(rq: Rq) : Map<Int, List<WiseSaying>> {
+        var list: List<WiseSaying> = if (rq.map != null) {
+            val keywordType = rq.map["keywordType"]?.toString() ?: ""
+            val keyword = rq.map["keyword"]?.toString() ?: ""
+            wiseSayingRepository.findAllByKeyword(keywordType, keyword)
+        } else {
+            wiseSayingRepository.findAll()
         }
 
-        return list;
+        val reversedList = list.reversed()
+
+        val map = mutableMapOf<Int, List<WiseSaying>>()
+        val pageSize = 5
+
+        reversedList.chunked(pageSize).forEachIndexed { index, pageList ->
+            map[index + 1] = pageList // 페이지 번호는 1부터 시작
+        }
+
+        return map;
     }
 
     fun delete(rq: Rq) : String {

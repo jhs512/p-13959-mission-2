@@ -17,8 +17,10 @@ class WiseSayingController {
     }
 
     fun getList(rq: Rq) {
-        val list = WiseSayingService.getList(rq);
-        val reversedList = list.reversed();
+        val map = WiseSayingService.getList(rq);
+
+        val currentPageNumber = rq.map?.get("page") as? Int ?: 1
+        val totalPages = map.size
 
         println(" ---------------- ")
         println("번호 / 작가 / 명언")
@@ -27,9 +29,21 @@ class WiseSayingController {
         println("검색어 : ${rq.map?.get("keyword")?.toString()}")
         println(" ---------------- ")
 
-        for (item in reversedList) {
+        val pageList = map[currentPageNumber] ?: emptyList()
+        for (item in pageList) {
             println("${item.id} / ${item.author} / ${item.content}")
         }
+
+        println(" ---------------- ")
+        print("페이지 : ")
+        for (i in 1..totalPages) {
+            if (i == currentPageNumber) {
+                print("[${i}] ")
+            } else {
+                print("${i} ")
+            }
+        }
+        println("")
     }
 
     fun delete(rq: Rq) {
