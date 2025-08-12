@@ -16,6 +16,8 @@ object WiseSayingService {
         val wiseSaying = WiseSaying(count, author, content)
 
         wiseSayingRepository.save(wiseSaying)
+        wiseSayingRepository.saveFile(wiseSaying)
+        wiseSayingRepository.saveLastId(count)
         return count
     }
 
@@ -46,7 +48,9 @@ object WiseSayingService {
     }
 
     fun modify(rq: Rq, content: String, author: String) {
-        wiseSayingRepository.save(WiseSaying(rq.id!!, author, content))
+        val wiseSaying = WiseSaying(rq.id!!, author, content)
+        wiseSayingRepository.save(wiseSaying)
+        wiseSayingRepository.saveFile(wiseSaying)
     }
 
     fun validateId(rq: Rq) : String? {

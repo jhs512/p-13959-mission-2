@@ -1,6 +1,8 @@
 package com.domain.wiseSaying.repository
+import com.fasterxml.jackson.databind.ObjectMapper
 
 import com.domain.wiseSaying.entity.WiseSaying
+import java.io.File
 
 class WiseSayingRepository {
     var list: MutableList<WiseSaying> = mutableListOf();
@@ -35,5 +37,31 @@ class WiseSayingRepository {
             "author" -> list.filter {it.author.contains(keyword, ignoreCase = true)}
             else -> emptyList();
         }
+    }
+
+    fun saveFile(wiseSaying: WiseSaying) {
+        val objectMapper = ObjectMapper()
+
+        val jsonString = objectMapper.writeValueAsString(wiseSaying)
+
+        val filePath = "db/wiseSaying/${wiseSaying.id}.json"
+        val file = File(filePath)
+
+        file.parentFile?.mkdirs()
+
+        file.writeText(jsonString)
+    }
+
+    fun saveLastId(id: Int) {
+        val objectMapper = ObjectMapper()
+
+        val jsonString = objectMapper.writeValueAsString(id)
+
+        val filepath = "db/wiseSaying/lastId.json"
+        val file = File(filepath)
+
+        file.parentFile?.mkdirs()
+
+        file.writeText(jsonString)
     }
 }
