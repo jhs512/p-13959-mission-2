@@ -20,7 +20,7 @@ object WiseSayingService {
     }
 
     fun getList(rq: Rq) : Map<Int, List<WiseSaying>> {
-        var list: List<WiseSaying> = if (rq.map != null) {
+        var list: List<WiseSaying> = if (rq.map?.containsKey("keywordType") == true) {
             val keywordType = rq.map["keywordType"]?.toString() ?: ""
             val keyword = rq.map["keyword"]?.toString() ?: ""
             wiseSayingRepository.findAllByKeyword(keywordType, keyword)

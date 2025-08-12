@@ -1,8 +1,8 @@
 package com.domain
 
-class Rq(command:String) {
-    val id : Int?
-    val map : Map<String, Any>?
+class Rq(command: String) {
+    val id: Int?
+    val map: Map<String, Any>?
     val action: String
 
     init {
@@ -11,7 +11,7 @@ class Rq(command:String) {
 
         if (part.size > 1) {
             //part의 쿼리들을 저장한 리스트
-            val params = part[1].split("&").map{ it.trim() }
+            val params = part[1].split("&").map { it.trim() }
             map = separateParam(params)
             id = map["id"] as? Int
         } else {
@@ -20,7 +20,7 @@ class Rq(command:String) {
         }
     }
 
-    private fun separateParam(params : List<String>) : Map<String, Any> {
+    private fun separateParam(params: List<String>): Map<String, Any> {
         val map = mutableMapOf<String, Any>()
 
         for (param in params) {

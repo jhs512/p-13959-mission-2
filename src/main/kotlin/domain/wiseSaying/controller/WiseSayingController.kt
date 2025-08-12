@@ -19,7 +19,7 @@ class WiseSayingController {
     fun getList(rq: Rq) {
         val map = WiseSayingService.getList(rq);
 
-        val currentPageNumber = rq.map?.get("page") as? Int ?: 1
+        val currentPageNumber : Int = rq.map?.get("page")?.toString()?.toIntOrNull() ?: 1
         val totalPages = map.size
 
         println(" ---------------- ")
@@ -30,8 +30,12 @@ class WiseSayingController {
         println(" ---------------- ")
 
         val pageList = map[currentPageNumber] ?: emptyList()
-        for (item in pageList) {
-            println("${item.id} / ${item.author} / ${item.content}")
+        if (pageList.isEmpty()) {
+            println("해당 페이지에는 명언이 없습니다.")
+        } else {
+            for (item in pageList) {
+                println("${item.id} / ${item.author} / ${item.content}")
+            }
         }
 
         println(" ---------------- ")
