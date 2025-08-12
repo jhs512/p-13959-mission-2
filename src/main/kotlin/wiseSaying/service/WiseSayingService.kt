@@ -25,6 +25,15 @@ class WiseSayingService {
     }
 
     fun delete(rq: Rq) : String {
+        wiseSayingRepository.deleteById(rq.id!!)
+        return "${rq.id}번 명언이 삭제되었습니다."
+    }
+
+    fun modify(rq: Rq, content: String, author: String) {
+        wiseSayingRepository.save(WiseSaying(rq.id!!, author, content))
+    }
+
+    fun validateId(rq: Rq) : String? {
         if (rq.id == null) {
             return "유효하지 않은 id입니다."
         }
@@ -33,7 +42,10 @@ class WiseSayingService {
             return "${rq.id}번 명언은 존재하지 않습니다."
         }
 
-        wiseSayingRepository.deleteById(rq.id)
-        return "${rq.id}번 명언이 삭제되었습니다."
+        return null
+    }
+
+    fun findById(rq: Rq) : WiseSaying? {
+        return wiseSayingRepository.findById(rq.id!!)
     }
 }

@@ -20,6 +20,7 @@ class AppController {
                     "등록" -> wiseSayingController.register(scanner);
                     "목록" -> wiseSayingController.getList();
                     "삭제" -> wiseSayingController.delete(rq);
+                    "수정" -> wiseSayingController.modify(rq, scanner)
                     else -> println("올바르지 않은 명령어입니다.")
                 }
             }
