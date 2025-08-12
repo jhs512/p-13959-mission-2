@@ -77,4 +77,8 @@ class WiseSayingRepository {
 
         file.writeText(jsonString)
     }
+
+    fun clear() {
+        list.clear()
+    }
 }

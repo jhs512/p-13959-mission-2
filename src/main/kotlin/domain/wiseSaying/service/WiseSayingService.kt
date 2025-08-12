@@ -10,6 +10,11 @@ object WiseSayingService {
 
     var count : Int = 0
 
+    fun clear() {
+        wiseSayingRepository.clear()
+        count = 0
+    }
+
     fun register(content: String, author: String): Int {
         count++
 
