@@ -1,5 +1,6 @@
 package com.wiseSaying.controller
 
+import com.Rq
 import com.wiseSaying.service.WiseSayingService
 import java.util.Scanner
 
@@ -21,7 +22,13 @@ class WiseSayingController {
         val reversedList = list.reversed();
 
         for (item in reversedList) {
-            println("${item.count} / ${item.author} / ${item.content}")
+            println("${item.id} / ${item.author} / ${item.content}")
         }
+    }
+
+    fun delete(rq: Rq) {
+        val response = wiseSayingService.delete(rq)
+
+        println(response)
     }
 }

@@ -1,5 +1,6 @@
 package com.wiseSaying.service
 
+import com.Rq
 import com.wiseSaying.entity.WiseSaying
 import com.wiseSaying.repository.WiseSayingRepository
 
@@ -21,5 +22,18 @@ class WiseSayingService {
         val list = wiseSayingRepository.findAll();
 
         return list;
+    }
+
+    fun delete(rq: Rq) : String {
+        if (rq.id == null) {
+            return "유효하지 않은 id입니다."
+        }
+
+        if (wiseSayingRepository.findById(rq.id) == null) {
+            return "${rq.id}번 명언은 존재하지 않습니다."
+        }
+
+        wiseSayingRepository.deleteById(rq.id)
+        return "${rq.id}번 명언이 삭제되었습니다."
     }
 }
