@@ -81,4 +81,9 @@ class WiseSayingController {
 
         WiseSayingService.modify(rq, newContent, newAuthor)
     }
+
+    fun build() {
+        WiseSayingService.build()
+        println("data.json 파일의 내용이 갱신되었습니다.")
+    }
 }

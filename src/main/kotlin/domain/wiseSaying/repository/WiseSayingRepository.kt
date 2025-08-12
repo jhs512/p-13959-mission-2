@@ -64,4 +64,17 @@ class WiseSayingRepository {
 
         file.writeText(jsonString)
     }
+
+    fun build() {
+        val objectMapper = ObjectMapper()
+
+        val jsonString = objectMapper.writeValueAsString(list)
+
+        val filepath = "db/wiseSaying/data.json"
+        val file = File(filepath)
+
+        file.parentFile?.mkdirs()
+
+        file.writeText(jsonString)
+    }
 }

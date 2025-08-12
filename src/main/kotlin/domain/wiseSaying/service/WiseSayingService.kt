@@ -68,4 +68,8 @@ object WiseSayingService {
     fun findById(rq: Rq) : WiseSaying? {
         return wiseSayingRepository.findById(rq.id!!)
     }
+
+    fun build() {
+        wiseSayingRepository.build()
+    }
 }

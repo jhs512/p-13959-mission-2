@@ -21,6 +21,7 @@ class AppController {
                     "목록" -> wiseSayingController.getList(rq);
                     "삭제" -> wiseSayingController.delete(rq);
                     "수정" -> wiseSayingController.modify(rq, scanner)
+                    "빌드" -> wiseSayingController.build();
                     else -> println("올바르지 않은 명령어입니다.")
                 }
             }
